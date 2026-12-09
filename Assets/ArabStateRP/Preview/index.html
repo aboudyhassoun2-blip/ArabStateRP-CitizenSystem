@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>معاينة تصميم شخصيات ArabState Rp</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            color: #ffffff;
+            min-height: 100vh;
+            padding: 20px;
+            direction: rtl;
+        }
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+        header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 15px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        h1 {
+            color: #fbbf24;
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+        .subtitle {
+            color: #94a3b8;
+            font-size: 1.1rem;
+        }
+        .preview-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+        .uniform-card {
+            background: rgba(255, 255, 255, 0.03);
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 25px;
+            text-align: center;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+        .uniform-card:hover {
+            transform: translateY(-5px);
+            border-color: #fbbf24;
+            background: rgba(255, 255, 255, 0.08);
+            box-shadow: 0 10px 30px rgba(251, 191, 36, 0.2);
+        }
+        .uniform-card.selected {
+            border-color: #fbbf24;
+            background: rgba(251, 191, 36, 0.15);
+            box-shadow: 0 0 20px rgba(251, 191, 36, 0.4);
+        }
+        .uniform-icon {
+            font-size: 4rem;
+            margin-bottom: 15px;
+            display: block;
+        }
+        .uniform-name {
+            font-size: 1.4rem;
+            font-weight: bold;
+            margin-bottom: 10px;
+            color: #f1f5f9;
+        }
+        .uniform-desc {
+            font-size: 0.9rem;
+            color: #94a3b8;
+            line-height: 1.5;
+        }
+        .uniform-color {
+            width: 60px;
+            height: 60px;
+            margin: 15px auto;
+            border-radius: 50%;
+            border: 3px solid rgba(255, 255, 255, 0.2);
+        }
+        .civilian .uniform-color { background: #64748b; }
+        .army .uniform-color { background: #475569; }
+        .police .uniform-color { background: #0f172a; }
+        .doctor .uniform-color { background: #f8fafc; }
+        .ui-panel {
+            background: rgba(15, 23, 42, 0.9);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            padding: 30px;
+            margin-top: 30px;
+        }
+        .ui-title {
+            color: #fbbf24;
+            font-size: 1.3rem;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .button-row {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        .btn {
+            background: linear-gradient(135deg, #1e293b 0%, #334155 100%);
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            color: #ffffff;
+            padding: 15px 30px;
+            border-radius: 10px;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            min-width: 140px;
+        }
+        .btn:hover {
+            border-color: #fbbf24;
+            background: linear-gradient(135deg, #334155 0%, #475569 100%);
+            transform: scale(1.05);
+        }
+        .btn:active {
+            transform: scale(0.95);
+        }
+        .btn.active {
+            background: linear-gradient(135deg, #fbbf24 0%, #d97706 100%);
+            border-color: #fbbf24;
+            color: #000000;
+        }
+        .current-display {
+            margin-top: 25px;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 10px;
+            text-align: center;
+        }
+        .current-label {
+            color: #94a3b8;
+            font-size: 0.9rem;
+            margin-bottom: 5px;
+        }
+        .current-value {
+            color: #fbbf24;
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+        .footer {
+            text-align: center;
+            margin-top: 40px;
+            color: #64748b;
+            font-size: 0.85rem;
+        }
+        .character-placeholder {
+            width: 100%;
+            height: 200px;
+            background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+            border: 2px dashed rgba(255, 255, 255, 0.2);
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 20px;
+            color: #64748b;
+            font-size: 1.1rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🎮 ArabState Rp</h1>
+            <div class="subtitle">نظام شخصيات المواطن مع أزياء متعددة</div>
+        </header>
+
+        <div class="character-placeholder">
+            👤 شخصية المواطن (سيتم عرض الموديل هنا في Unity)
+        </div>
+
+        <div class="preview-grid">
+            <div class="uniform-card civilian selected" onclick="selectUniform(this, 'Civilian')">
+                <span class="uniform-icon">👔</span>
+                <div class="uniform-color"></div>
+                <div class="uniform-name">مواطن عادي</div>
+                <div class="uniform-desc">الزي الافتراضي للشخصية الأساسية في اللعبة</div>
+            </div>
+            <div class="uniform-card army" onclick="selectUniform(this, 'Army')">
+                <span class="uniform-icon">🪖</span>
+                <div class="uniform-color"></div>
+                <div class="uniform-name">جيش</div>
+                <div class="uniform-desc">بدلة عسكرية كاملة مع غطاء رأس وقبعة عسكرية</div>
+            </div>
+            <div class="uniform-card police" onclick="selectUniform(this, 'Police')">
+                <span class="uniform-icon">👮</span>
+                <div class="uniform-color"></div>
+                <div class="uniform-name">شرطة</div>
+                <div class="uniform-desc">زي شرطة مع شارة وقبعة وحزام أدوات</div>
+            </div>
+            <div class="uniform-card doctor" onclick="selectUniform(this, 'Doctor')">
+                <span class="uniform-icon">👨‍⚕️</span>
+                <div class="uniform-color"></div>
+                <div class="uniform-name">طبيب</div>
+                <div class="uniform-desc">معطف أبيض مع سماعة طبية وملابس طبية</div>
+            </div>
+        </div>
+
+        <div class="ui-panel">
+            <div class="ui-title">📱 معاينة واجهة المستخدم في Unity</div>
+            <div class="button-row">
+                <button class="btn active" onclick="selectBtn(this, 'Civilian')">مواطن عادي</button>
+                <button class="btn" onclick="selectBtn(this, 'Army')">جيش</button>
+                <button class="btn" onclick="selectBtn(this, 'Police')">شرطة</button>
+                <button class="btn" onclick="selectBtn(this, 'Doctor')">طبيب</button>
+            </div>
+            <div class="current-display">
+                <div class="current-label">الزي المحدد حالياً:</div>
+                <div class="current-value" id="currentValue">مواطن عادي</div>
+            </div>
+        </div>
+
+        <div class="footer">
+            تم التطوير بواسطة Baraa Agent — @aboudy2312 | لعبة ArabState Rp
+        </div>
+    </div>
+
+    <script>
+        function selectUniform(card, type) {
+            // تحديث البطاقات
+            document.querySelectorAll('.uniform-card').forEach(c => c.classList.remove('selected'));
+            card.classList.add('selected');
+
+            // تحديث النص الحالي
+            const names = {
+                'Civilian': 'مواطن عادي',
+                'Army': 'جيش',
+                'Police': 'شرطة',
+                'Doctor': 'طبيب'
+            };
+            document.getElementById('currentValue').textContent = names[type];
+
+            // تحديث أزرار الواجهة
+            document.querySelectorAll('.btn').forEach(btn => {
+                btn.classList.remove('active');
+                if (btn.textContent.trim() === names[type]) {
+                    btn.classList.add('active');
+                }
+            });
+        }
+
+        function selectBtn(btn, type) {
+            document.querySelectorAll('.btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+
+            const names = {
+                'Civilian': 'مواطن عادي',
+                'Army': 'جيش',
+                'Police': 'شرطة',
+                'Doctor': 'طبيب'
+            };
+            document.getElementById('currentValue').textContent = names[type];
+
+            // تحديث البطاقات
+            document.querySelectorAll('.uniform-card').forEach(c => c.classList.remove('selected'));
+            const cardMap = {
+                'Civilian': 0,
+                'Army': 1,
+                'Police': 2,
+                'Doctor': 3
+            };
+            document.querySelectorAll('.uniform-card')[cardMap[type]].classList.add('selected');
+        }
+    </script>
+</body>
+</html>
