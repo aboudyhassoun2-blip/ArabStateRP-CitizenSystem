@@ -4,7 +4,6 @@
 الاستخدام: python3 generate_audio.py
 """
 import wave
-import struct
 import os
 
 # المهام: (اسم الملف، المدة بالثواني)
