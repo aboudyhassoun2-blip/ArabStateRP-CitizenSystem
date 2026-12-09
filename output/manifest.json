@@ -1,0 +1,13 @@
+{
+  "scenes": [
+    {"file": "audio/scene01.wav", "duration": 4.0},
+    {"file": "audio/scene02.wav", "duration": 7.0},
+    {"file": "audio/scene03.wav", "duration": 6.0},
+    {"file": "audio/scene04.wav", "duration": 8.0},
+    {"file": "audio/scene05.wav", "duration": 9.0},
+    {"file": "audio/scene06.wav", "duration": 8.0}
+  ],
+  "total_duration": 42.0,
+  "video_html": "video.html",
+  "output": "output/final.mp4"
+}
